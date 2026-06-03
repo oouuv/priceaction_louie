@@ -1,0 +1,69 @@
+site_name: 价格行为
+site_description: 价格行为交易技术在线教程
+site_author: 方方土
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 切换至深色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 切换至浅色模式
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - 首页: index.md
+  - 各章内容:
+      - 1. 信号k线: chapters/ch01-signal-kline.md
+      - 2. 回调&数k线: chapters/ch02-pullback.md
+      - 3. 缺口: chapters/ch03-gaps.md
+      - 4. 市场周期: chapters/ch04-market-cycle.md
+      - 5. 突破: chapters/ch05-breakthrough.md
+      - 6. 反转: chapters/ch06-reversal.md
+      - 7. 止盈目标位: chapters/ch07-profit-target.md
+      - 8. 止损: chapters/ch08-stop-loss.md
