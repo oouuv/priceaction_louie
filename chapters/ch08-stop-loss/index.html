@@ -1,0 +1,1361 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="价格行为交易技术在线教程">
+      
+      
+        <meta name="author" content="方方土">
+      
+      
+      
+        <link rel="prev" href="../ch07-profit-target/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>8. 止损 - 价格行为</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="价格行为" class="md-header__button md-logo" aria-label="价格行为" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            价格行为
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. 止损
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="价格行为" class="md-nav__button md-logo" aria-label="价格行为" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    价格行为
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各章内容
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    各章内容
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01-signal-kline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 信号k线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 回调&数k线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 缺口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04-market-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 市场周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05-breakthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 突破
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06-reversal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 反转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07-profit-target/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 止盈目标位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 止损
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 止损
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（1）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        市场的不确定性。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不存在完美入场 / 止损。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        交易员的 4 项技能
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重要低点；如果这个低点后面行情强势突破创新高的话这个低点就是重要低点。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（2）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两次低点组成了小双底结构。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（3）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做交易要有依据。要知道自己等待的是什么样的机会。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        但是这里空头非常强势。他们把一整根 k 线（36 号）完全的放在了均线的下方。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下降趋势会变弱，变成宽通道或者震荡区间。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        把止损移动到入场价，至少不亏钱符合情绪和心理但没有数学依据，没有价格行为的依据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期权的对冲策略；
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（1）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        市场的不确定性。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不存在完美入场 / 止损。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        交易员的 4 项技能
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        重要低点；如果这个低点后面行情强势突破创新高的话这个低点就是重要低点。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        思考；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（2）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两次低点组成了小双底结构。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        止损（3）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        做交易要有依据。要知道自己等待的是什么样的机会。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        但是这里空头非常强势。他们把一整根 k 线（36 号）完全的放在了均线的下方。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下降趋势会变弱，变成宽通道或者震荡区间。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        把止损移动到入场价，至少不亏钱符合情绪和心理但没有数学依据，没有价格行为的依据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期权的对冲策略；
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1">止损（1）<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
+<h2 id="1_1">止损（1）<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">市场的不确定性。<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_2">不存在完美入场 / 止损。<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="4">交易员的 4 项技能<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>知道市场在做什么，接下来会怎么做</p>
+<p>知道什么时候入场</p>
+<p>入场之后，如何管理手中的仓位</p>
+<p>软实力</p>
+<p>管理</p>
+<p>目标位 or 提前止盈</p>
+<p>依赖初始止损 or 提前离场</p>
+<p>窄止损 or 宽止损</p>
+<p>争取打平 or 小亏离场</p>
+<p>加仓</p>
+<p>上涨趋势高 / 低点都在不断抬高。</p>
+<p>在某处买入做多，止损在低点下方。后面市场打到止损后立刻向上暴涨。止损放在这里是否合理？<br />
+前面是否有很多可以提前离场的机会？<br />
+止损被打掉后立刻向上拉升的话如何处理？<br />
+不存在完美入场 / 止损。</p>
+<p>尤其要关注低点抬高。 因为对于买入做多的多头而言，止损是在某个低点下方的。</p>
+<h2 id="_3">重要低点；如果这个低点后面行情强势突破创新高的话这个低点就是重要低点。<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>假设在最底部拉升前买入的多头，初始止损肯定放在最低点下方。后面向上突破后发生回调。第二个低点后的拉升并未有强势突破创新高，这个就是次要低点。</p>
+<p>再次回调后出现了第三个低点，它的后续反弹非常有力，强势突破创了新高。第三个低点就是重要低点。对于底部做多的多头可以将止损上移到这个低点下方位置。在此处突破入场的多头同样也可以将止损放在此处，没必要放在初始止损点处。</p>
+<p>后面以此类推。</p>
+<p>这个上涨趋势的重要低点不断在抬高，作为多头，他们的止损随着每次突破创新高之后，止损都在上移</p>
+<p>图中黑色线处，这里是一个重要低点吗？十字星后紧跟着一根大阳线收在最高。此时虽然可以买入做多，但是买入时还没有能够强势突破前期高点。因此将止损放在十字星下方不是很稳妥。最好还是放在前一个重要低点下方更为安全。</p>
+<p>次要低点被跌破说明不了什么，上涨趋势依然成立。</p>
+<p><img alt="87b7cd17d213eebe5a7e4e10ed932bf08fb5855b2099a6aaceee3d666cad9065.jpg" src="../../images/87b7cd17d213eebe5a7e4e10ed932bf08fb5855b2099a6aaceee3d666cad9065.jpg" /></p>
+<p>前期上涨趋势。不断创新高，重要低点不断抬高。直到顶部重要低点被跌破后，对于多头来说这里是一个合理的离场位置。</p>
+<p>既然上涨趋势重要低点要不断的抬高。所以当它被跌破后交易者会思考趋势是否能继续成立？还是说进入震荡区间？甚至被反转？</p>
+<p>造成交易者最大困惑的其实就是交易区间。大涨大跌，给交易者造成巨大困惑，这种就是交易区间特征。</p>
+<p>市场不是只有上涨和下跌的。很多时候在市场上涨和下跌的转换过程中会有一个震荡的过程。</p>
+<p>而在震荡的过程中会有很多的上下假突破，会有很多突然的来回反转。而且趋势的反转往往是一波三折的。</p>
+<p><img alt="f8f638154a94ebd7ddb602c430fe4639222abd5a7983f50542131a7ad1e61788.jpg" src="../../images/f8f638154a94ebd7ddb602c430fe4639222abd5a7983f50542131a7ad1e61788.jpg" /></p>
+<p>图中反转还算流畅，但是到了第二条黑线处关键位置出现了大幅度反弹。</p>
+<p>这里的反转就发生在前期重要低点下方（左边长下影线处）。价格略微跌破了前面这个重要低点后迎来大幅度反弹，随后继续下跌。</p>
+<p>这也就是很多交易者为何选择不止损的原因，如果把止损放到这个前期重要低点下方一点，理论上没有问题。但是很可能一止损就迎来大幅反弹。他们会觉得自己本来可以不亏钱离场，甚至赚钱离场。</p>
+<p>有些交易者甚至会感到有一些矛盾，既然上涨趋势中每一个重要低点都可能是支撑，那么在每个重要低点下方，也许有很多人愿意逢低买入，造成了这样的大幅反弹。正是这种矛盾和不确定性让交易者不知道该怎么办。</p>
+<h2 id="_4">思考；<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>假如某个多头在这个重要低点下方挂单买入，他是想做波段交易还是剥头皮交易？</p>
+<h2 id="2">止损（2）<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>尽管有不错的大阳线，但是这里的反弹并未能突破前期高点。因此将止损放在这个低点并不是一个很好的选择。</p>
+<p>因此理论上来讲，止损一直都放在前一个重要低点下方。</p>
+<p>图中虽然没有打到这个止损点就继续向上拉升了。但是一旦这个止损点被打到就会亏很多。有没有别的好办法？</p>
+<p>很多时候，回调不是下跌一下就能继续涨。趋势特别强时，回调幅度很小，也没有持续很久，就继续上涨。</p>
+<p>但是很多时候回调的结构并不是那么的简单。往往是两段甚至更多的回调结构。</p>
+<p>图中中间部分的回调；既可以看作两段式回调，也可以当作双底牛旗回调，高 2 牛旗回调等等。</p>
+<p>关键在于，TBTL;10bars，2legs。两段十 k。</p>
+<p>如果你判断市场在某个位置可能要回调，甚至反转了。那么这个回调的目标，至少持续十根 k 线，至少两段式的回调。回调可以是下跌，也可以是横盘。</p>
+<p>前期强势上涨向上突破，回调后大概率会有第二段上涨。目标位如图所示，这段上涨的一倍距离。</p>
+<p>前期买入的多头，当价格到达目标位后顺利止盈。他们是否会在下一根 k 线立刻重新入场？</p>
+<p>通常来说是不会的。因为他们在下一根 k 线就再次买入的话。他们就没有必要在这里止盈，继续持有就可以了。所以多头是不会在短时间内重新入场的。是会等待观望。他们想要看一下空头是否有足够的力量可以让这个趋势反转。</p>
+<p>同时空头也知道在这个位置有大批多头止盈。他们也会在这里去做空，有的是剥头皮。或者有的空头认为这里有波段下跌的机会。</p>
+<p>如何测算此时做空的目标位？多头又要等待多久？</p>
+<p>这时候就需要参考 TBTL 了。看是否是至少两段，持续至少 10k 这样的回调结构。</p>
+<p>尤其是像第一段下跌幅度这么大，而且阴线体积也非常大，且全都收在最低。<br />
+这种时候它有二段回调的概率就更高。</p>
+<p>简而言之，市场上涨趋势已经不像之前那么强势了。 市场震荡了好久之后才再次向上突破。</p>
+<p>正因为很多时候回调都是有两段的，而第二段回调很可能跌破第一次回调的低点。</p>
+<p>所以第一次回调低点下方设置止损是不太合理的。</p>
+<p>甚至在第一次回调下跌动能这么强的情况下，很多多头是不愿意做这个高 1 入场点的。</p>
+<p>对于多头来说这个上涨趋势确实非常强。所以他们认为被反转为下降趋势的概率并不大。更大的概率市场要么继续上涨，要么变成震荡区间。</p>
+<p>无论是哪种情况，逢低买入都没错。</p>
+<p>图中这种情况，回调后第三根是一根不错的阳线，在其上方挂突破单未能成功成交。行情继续下跌后，第五根也是一根不错的阳线，在其顶部挂突破单成功触发，这里是高 1 入场点。</p>
+<p>如果此时在高 1 入场点买入了，止损应该放在哪里？前一根 k 线底部一点？虽然这里止损距离很小，看上去风险很小。但是止损距离越近，代表它被打到的概率越高。</p>
+<p>因此很多在这里买入的多头，看到第一段下跌的力度很强。因此他们会将止损放的远一些，在前一个重要低点的下方。同时在这里也会用小仓位去做，因为他们知道后续很可能会有第二段回调。</p>
+<p>初始仓位很小 + 止损很远 = 第二次回调后他们可以加仓继续买入（高 2）。</p>
+<p>通常来讲当看到第一段回调如此强，最好等得第二入场点入场。</p>
+<p>很多回调都是两段或者三段的，对于做顺势的交易者最好等待结构走完后再去介入比较好。对于逆势做反转的交易者，目标位可以参考 TBTL。</p>
+<p>上涨趋势 = 重要低点不断抬高 = 初期做多者的止损也不断抬高。</p>
+<p>顶部处因为是连续五根阳线 = 强势上涨。所以它的起涨点也是重要的低点（顶部红线处）。</p>
+<p>止损放在这个起涨点下方非常合理。</p>
+<p>当价格跌破这个起涨点时，底部做多的要离场；顶部追多的要止损。</p>
+<p>按照这种做法很多时候可以拿到一个大的波段。</p>
+<p>但是很多时候交易者无法坚定执行。因为利润会回撤特别多。</p>
+<p>如图中这种情况。最新的重要低点被跌破后，如果不止损后续有机会在更高的位置离场。但是后续很快就转为下降趋势，利润进一步缩水。不要心存幻想。</p>
+<p>离场到底要遵循什么原则？</p>
+<p>如果每次都想在最高点卖出，一定要在最好的价格离场，那就很难形成一个交易系统。</p>
+<p>止损 = 止盈 = 离场。</p>
+<p>离场要遵循入场的前提逻辑。入场时基于什么前提 / 入场逻辑是什么？如果这个前提不成立了，那么这个时候无论盈亏都要离场。</p>
+<p>重要低点被跌破<br />
+上涨趋势的前提可能不再成立市场很可能已经进入震荡区间甚至反转成下降趋势</p>
+<p>如果入场的前提不再成立，就应该离场当价格达到目标位时，多头止盈，有些激进空头会入场做空，至少去做一个剥头皮交易。</p>
+<p>此时这段趋势已经持续了那么久，涨了那么多了，并且还达到了多头目标位。如果回调的话，很可能是 TBTL（持续至少两段，至少十根 k 线的结构。）</p>
+<p>回调不是说一定要下跌多少幅度，很多时候可以是横盘，变成一个震荡区间。<br />
+持续 10-20 根 k 线，然后再决定到底向上还是向下突破。</p>
+<p>下降趋势同理。</p>
+<p>下降趋势；高低点不断降低。其中更重要的是高点的不断降低。因为做空的空头他们的止损是放在某个高点上方的。</p>
+<p>反弹到某个高点之后，如果价格强势的向下跌破创新低，那么它就是一个重要的高点。</p>
+<p>图中黑色线 4 和 5 处；究竟放在哪个高点比较合理？</p>
+<p>都合理。无非是止损越近，被打到的概率就越高。但是亏损也会很少。止损越远，被打到的概率就越低。但是亏损也会大一些。</p>
+<p>到了最后这里连续六根阴线，强势跌破创新低。所以它的起跌点是最新的重要高点。如果止损恰好被打到了，错过底部利润，如何解决？</p>
+<p>图中这段行情；强下降趋势往往会无视很多支撑位。但是，下降趋势停止的地方，一定是某个支撑位。</p>
+<p>重点说下 MM 目标位；为什么 MM 目标位是重要支撑。因为这里是空头止盈目标位。很多空头在这个价位买入止盈。因此这个价位有很多的买盘，提供了支撑。</p>
+<p>因此，每当看到类似这种的连续多根 k 线强势突破的走势时，第一时间要去寻找 MM 目标位。</p>
+<p>前面连续五根阴线的 MM 目标位和后面的两根大阴线强势突破的 MM 目标位。两者组成的区间大概率有支撑。</p>
+<p>这里的支撑来自于两个方面；1，空头买入止盈提供了支撑。2，多头知道这里是空头目标位在此，激进挂单买入提供了支撑。双方都买共同推动价格。</p>
+<p><img alt="5272fb77a1459f4499b839568685a6e17663b81fd5f5c8356875a863bcade3a6.jpg" src="../../images/5272fb77a1459f4499b839568685a6e17663b81fd5f5c8356875a863bcade3a6.jpg" /></p>
+<p>同时这里还有缺口，影线缺口和实体缺口。缺口代表了趋势的强势。后续大概率打到目标位。</p>
+<p>因此直接在目标位挂单止盈，可以防止利润回撤。</p>
+<p>特别是当趋势持续时间过久时，最推荐的是目标位止盈。</p>
+<p>但是，有时候如果趋势真的特别强的话，会无视这个目标位，继续按照趋势方向运行。此时如果目标位止盈可能会错过后面的波段。</p>
+<p>如果坚定持有的话应该何时离场呢？</p>
+<p>因为这是一个强下降趋势 / 窄下降通道。强趋势的第一次反转尝试 80% 概率会失败。</p>
+<p>下降趋势高点不断降低，当第一次有高点高于前一根高点的 k 线出现时，对于这段下降趋势而言这里就是第一次的反转尝试。</p>
+<p>多头成功概率极低。因此对于做空的空头来说，他们往往无视第一次的反转尝试。</p>
+<p>反弹失败继续下跌创新低。直到第二次出现高点高于前一根 k 线高点的 k 线时。这里多头第二次尝试反转行情，此时成功率会变高。</p>
+<h2 id="_5">两次低点组成了小双底结构。<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>绝大多数反转都包含双底。是因为第一次反转成功的概率都非常低。也就是所谓的 v 形反转。</p>
+<p>后续行情同理。连续六根阴线强势下跌。后面出现了高 1，但是很快失败了。</p>
+<p>出现高 2 后成功反转。</p>
+<p>从第八根 k 线开始，连续七天高点不断降低，强劲的下降趋势。到了第 15 天首次出现了最高点比前一天最高点高的 k 线。但是在第 14 根 k 线上方，由于是第一次的尝试反转，所以更多人选择在它的上方卖出。所以第 15 根 k 线处，虽然是首次最高点高于前一根 k 线最高点的 k 线。但是最终反弹失败收了一个长长的上影线。</p>
+<p>直到后面第 17 根 k 线。第二次出现了高点抬高的 k 线。这里是多头的第二入场点。也可以说这里有一个小双底。意思是一样的。此时向上反弹的成功概率就会变大很多。</p>
+<p>为什么把止损放到关键位被止损后继续下跌</p>
+<p>当趋势持续时间够久，很多的目标位已经达到的前提下，越是后期出现强势突破，它是抛售高潮的概率就越高。</p>
+<p>这个时候抛售高潮的起点反而变成了多头反转的目标位。</p>
+<p>因此在趋势后期再把止损放在起跌点上方附近反而没有那么的合理了。</p>
+<p>越是这种时候越要保护好利润。离场后也不要急着再次入场。</p>
+<p>LLMTR; Lower Low Major Trend Reversal。更低低点后的主要趋势反转。</p>
+<p>第二次反转成功率会更高一些。 比如刚才讲的两个小双底。</p>
+<p>对于整个下降趋势来说，前面的第一个小双底是对这个大趋势的首次反转。这里第一次突破了大的下降趋势的趋势线。但是由于这段下降趋势过于强劲，第一次就反转的概率很低。更有可能只是小反弹。如果要做反转，要等待市场继续下跌，测试前期的低点。然后看空头向下继续突破这个区域的尝试是否成功，如果遇到了阻力，并且出现了好的反转信号，反转的成功率才会更高。</p>
+<p>所以箭头所指的阳线，不仅仅是对前面下跌趋势的第二次反转尝试，同时也是对整个下降趋势的第二次反转尝试。</p>
+<p>但是，就算是第二次尝试反转，它的概率也只是稍微提高了一些。总的来说成功概率还是很低的。当然后续出现一个反弹，剥头皮小赚的机会还是有的。但是大反转的概率，即使结构再好，信号 k 线再完美，通常情况下胜率也就 40% 而已。</p>
+<p>同理。第一次尝试对大的下降结构进行反转。更有可能只是一次反弹。如果想做大的反转。要等价格下跌测试前面低点后再来看有没有好的机会。</p>
+<p>就目前来看，反弹后再次下跌，两根巨大阴线力度很强，大反转概率不会很高。变成震荡区间？宽通道？</p>
+<p><img alt="f9b51c702a2f3aafe35c3ce0f14ea353f93b0de251f83cf6ae5ab7701b03dd8f.jpg" src="../../images/f9b51c702a2f3aafe35c3ce0f14ea353f93b0de251f83cf6ae5ab7701b03dd8f.jpg" /></p>
+<p>总结；如果突破后制造了缺口，那么趋势继续达到 MM 目标位的概率就更高。<br />
+空头止盈；</p>
+<p>1，直接在目标位挂单平仓。</p>
+<p>2，依赖波段交易的止损判断出场时间。第一次反转不用关注，第二次反转要注意了。考虑是否离场。</p>
+<p><img alt="a3fc02d1a10e4fe898520bbd116f91a735efd9b467b9b38a7fc3cffda4ef8a5a.jpg" src="../../images/a3fc02d1a10e4fe898520bbd116f91a735efd9b467b9b38a7fc3cffda4ef8a5a.jpg" /></p>
+<p><img alt="471e156f203bd49dbbd8bd2d3a5811f9f747156b0b47dc77b84cc4713cbc24b3.jpg" src="../../images/471e156f203bd49dbbd8bd2d3a5811f9f747156b0b47dc77b84cc4713cbc24b3.jpg" /></p>
+<p>这张图以做多角度来看；底部挂突破单，在蓝线处成功成交。止损就放在最低点下方。目标位在抢购高潮起跌点的话，盈亏比非常的好。</p>
+<p>前面也有一次类似的机会。同理第一次不去介入，第二次收盘买入或上方挂突破单买入都可。止损在小双底下方。止盈的话看前面两根阴线的起跌点的面前可以止盈。这单盈亏比很差，止盈位置不好把握。不建议。</p>
+<p>还是这段行情，假如不做空而是选择做反转。严格按照规则，因为强趋势第一次反转成功率太低了。因此只去做第二入场点的机会。</p>
+<p>按照这个规则去做的话；第一次小阳线上方突破单，入场直接止损。</p>
+<p>第二次同理。入场后几乎没有盈利，最终亏损。</p>
+<p>第三次同理。最终止损。</p>
+<p>第四次同理。及时离场可以小赚。</p>
+<p>第五次如果操作得当，可以赚到一个很不错的两段 10k 反弹。</p>
+<p>虽然已经不算盲目了。但是前面几次小亏累计起来也是一笔不小的亏损了。</p>
+<p>如果对价格行为理解足够，当看到强势突破时要知道在下方有 MM 目标位。因此中途不建议入场做多。可能就会避免一部分亏损。</p>
+<p>趋势交易风险较大（止损远），但是胜率很高。</p>
+<p>反转交易风险较小（止损近），但是胜率很低。积少成多。</p>
+<p><img alt="5c5c06ebb086f2e3ce600f94b4dcd2624e29b01577a6dd0b5e876e418443fbf3.jpg" src="../../images/5c5c06ebb086f2e3ce600f94b4dcd2624e29b01577a6dd0b5e876e418443fbf3.jpg" /></p>
+<p>前面震荡区间。突然一根巨大阳线强势突破。此时如果追涨止损可以放在大阳线底部一点。或者整个震荡区间的下边。这两种止损都非常的远，风险很高。所以要用非常小的仓位去进行交易。</p>
+<p><img alt="c78cee14d144c8d1a208a0346702c900e3cfa71a3fc55f938d6e20d081a09336.jpg" src="../../images/c78cee14d144c8d1a208a0346702c900e3cfa71a3fc55f938d6e20d081a09336.jpg" /></p>
+<p>如果使用正确止损；80% 甚至更多情况下，至少是不会亏钱的。前提是要接受大的止损。</p>
+<p>无法承担风险就空仓等待。</p>
+<p>虽然强势突破了前面的高点，但是和前面强势突破一样，后续都没有好的跟随。</p>
+<p>虽然事后来看放在它的下方也没有打到止损，一般情况下最好还是不要放在这里。</p>
+<p><img alt="eca3c3ee9668fc6750402775707848aeb6675bab845411a425a2d83f5175f70e.jpg" src="../../images/eca3c3ee9668fc6750402775707848aeb6675bab845411a425a2d83f5175f70e.jpg" /></p>
+<p>这里的两个止损只是保护性止损，并不是为了被打到而设置的。可以结合其他理由灵活判断，提前离场。</p>
+<p>1，震荡区间被突破后 MM 目标位处。</p>
+<p>2，前面走了一个大涨大跌的宽通道，在通道上边出现了实体很大收在最低的阴线。</p>
+<p>等等… 理由提前出局。</p>
+<p>看到这种第一根的惊喜 k 线，在第三推就要止盈。</p>
+<p>其实一开始就最好不要在这个位置追涨。</p>
+<p>三推之后走了两段式回调。测试了抢购高潮的起点。他们俩形成了双底后继续上涨。</p>
+<p>第一次拉升前和拉升后的 k 线间有实体缺口，且重要低点还在不断抬高，说明这个上升趋势还很良好。</p>
+<p>后续继续强势上破创新高，产生了很明显的缺口。</p>
+<p>面对这种强势突破，第一反应就是去找 MM 目标位。连续的强势突破 k 线连实体就可以，前一根阳线太小了可连可不连，几乎没区别。</p>
+<p>上涨趋势持续了这么久，很容易抢购高潮。多头直接目标位附近挂单，顺利止盈离场。</p>
+<p>如果未能及时离场，也要在后面看到连续阴线收在最低时，果断离场保护利润。</p>
+<p>因为出现两段 10k 回调的概率越来越大。</p>
+<p>而且空头目标位就在最新的抢购高潮的起涨点。他们需要两段 10k 的回调去回测起涨点附近。</p>
+<p><img alt="9f3c0aa05d67f71d65a77f043e1a69c4f33ce8c69f32be60ff12eda53a42477a.jpg" src="../../images/9f3c0aa05d67f71d65a77f043e1a69c4f33ce8c69f32be60ff12eda53a42477a.jpg" /></p>
+<p>逆势空头视角；第一次三推楔形反转。入场后第一目标位大阳线底部，第二目标位上涨小段的底部，都可以止盈离场。</p>
+<p>第二次 MM 目标位处。第一次机会信号 k 线不完美，且第一次反转概率低。因此第二次机会突破单入场。很快的止损了，但亏损不多。</p>
+<p>第三次顶部多压力位结合处，入场后盈亏比很好的波段交易。</p>
+<p>这里底部开始的上涨已经持续很久了，突然出现了一根巨大的阳线， 这是礼物 k 线。短期内可以赚到很多的钱，因此很多多头依据这个 k 线进行止盈。同时由于前期的上涨趋势持续过久，这里很大概率是抢购高潮。有很大概率进行两段 10k 的回调。这里的缺口更有可能是竭尽型缺口，大概率会被补掉。同时这里还是左边下降趋势的重要高点处，是关键位。</p>
+<p>像这里距离两个 MM 目标位的距离都很近，差一点就可止盈了，但是后续行情继续下跌。</p>
+<p>可以看到顶部到止损的距离还是很大的。</p>
+<p>假设最高点到目标位只差一块钱，但是到新的止损位置的距离是十块钱。<br />
+没必要冒着十块钱的风险去赚最后的一块钱。</p>
+<p>到达最高点后到一根 k 线，下跌上涨，再后面两根也是下跌后上涨。多次测试了顶部大阳线的收盘价没有成功突破，要提前离场。</p>
+<p>后续进行了两段十 k 的回调，目标位就在抢购高潮起涨点。</p>
+<p>这里三推楔形，趋势明显变弱了，几乎和震荡区间一样了。保护性止损放在这个低点下方。</p>
+<p>在第三推后的第一根大阴线处就可以提前离场，没有必要非得止损。</p>
+<p>这里回调的目标就是两段 10k。</p>
+<p>尤其像这里三根连续的大阴线，非常大的概率有第二段下跌。就算后面两根是连续的大阳线，仍然出现了第二段的下跌。测试了第三根阴线的收盘价。</p>
+<p>这里如果认为上涨趋势依然成立可以再次入场。这里可以看作双底牛旗。</p>
+<p>前期的上涨趋势持续了很久，突然出现了一根大阳线，在它后面出现阴线收在低位，多头可以提前离场。</p>
+<p>后续进行了两段下跌回调，非常强势的大阴线，后面还有跟随。</p>
+<p>面对这么强的大阴线，高 1 不做。如果要做多的话等待第二入场点。</p>
+<p>在小阴线十字星处挂突破单，在蓝线处成交，止损在这个小双底下面就可以。</p>
+<p>这个时候用小止损就可以，因为这里做多的胜率已经不高了。市场已经不在处于一个良好的上涨趋势了。</p>
+<p>下降趋势，阳线强势突破，后面也是很好的阳线收在高位。很大概率会有第二段上涨，很多多头会在这一段上涨 50% 位置挂单做多，期待测试前期高点。</p>
+<p>后续出现了第二段上涨，随后又下来了。</p>
+<p>这里对于空头来说这里的两个高点就形成了双顶熊旗。在小阴线下方多头离场，空头入场做空。对于空头来讲，他们的止损很小，目标位期待测试前期低点附近，盈亏比很好。</p>
+<h2 id="3">止损（3）<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>在做反转或震荡区间时如何设置止损？</p>
+<p><img alt="6721e66ec8f5f7bd3d23982348033ef349cad69f230c5800779e6375ef7c1ef6.jpg" src="../../images/6721e66ec8f5f7bd3d23982348033ef349cad69f230c5800779e6375ef7c1ef6.jpg" /></p>
+<p>为什么新手交易者总喜欢去做反转？</p>
+<p>1，均值回归；认为涨多了就要跌，跌多了就要涨。</p>
+<p>2，害怕亏钱；交易反转时一点最高 / 低点被突破就可以止损。止损很小。</p>
+<p>3，盈亏比非常好；如果价格真的发生大反转，可以赚到很多的利润。以小搏大</p>
+<p>但是在交易时除了要考虑风险和利润，还要考虑到概率问题。冒很小的风险赚很多的钱这样的事情发生的概率到底有多少？</p>
+<p>另外还要观察后续下跌的走势。如果下跌过程中总是出现大幅度反弹，就算是真的反转了，你是否能在这个过程中坚定持有？是不是能以正确的方式去管理这笔交易？</p>
+<p>理论上就算胜率比较低，但是盈亏比很好的话，这也是一个可以依赖的策略。如果胜率极低，那么这个策略就很依赖某一两笔的交易能够大赚。大部分人不太适合。</p>
+<p><img alt="a5770252bcf1c87e24fbfb558c3a62c51b1dcf35e871b613e4916245d266d510.jpg" src="../../images/a5770252bcf1c87e24fbfb558c3a62c51b1dcf35e871b613e4916245d266d510.jpg" /></p>
+<p>问题很多新手无法严格执行，不挂止损、或者在脑子里告诉自己如果突破了就去止损。当真正突破时又会犹豫，紧接着看到下一根的阴线，会存在侥幸心</p>
+<p>理，在想行情是否在这里开始反转。当再次出现一根阳线时，止损离场。违背了小止损的交易原则。</p>
+<p>像这里每次的回调都是小回调，当真正的反转来临时，他们由于前面介入了多次都失败了，就会因为害怕而不敢坚定持有。</p>
+<p>尽管每次的亏损都很小，但是小亏损累计起来也是一笔很大的亏损。</p>
+<p>尽管小亏损大回报的逻辑在数学上看可行，但是就这笔交易而言，在这里做空的依据在哪里呢？如果没有依据的话这是一笔很糟糕的交易。</p>
+<p>急速突破后，开始出现回调。一旦开始回调，突破阶段就结束了，进入了通道阶段。</p>
+<p>这个案例里，通道更加的窄，回调幅度很小，且每次回调持续的时间都很短，就一两根 k 线，几乎没有做空的机会。因为没有卖压，看不到连续的阴线，空头无力。</p>
+<p>刚才讲到了新手交易者不止损，最后反而变成了冒大风险。同样都是冒大风险</p>
+<p>为什么不去顺势做多呢？至少做多的胜率要更高。</p>
+<p>如果一定要做空，就要耐心等待，比如等待压力位。这里由于看不到左边的背景，因此压力位可以参考 MM 目标位。</p>
+<p>MM 目标位；底部第二根大阳线开始突破，到第五根开始出现了回调。因此第二根 k 线的开盘价到第五根 k 线收盘价，这两个关键价位的距离向上翻一翻。</p>
+<p>或者等待通道阶段的结束。这里的通道被市场以横向 / 略微下跌的方式突破了。</p>
+<p>还要等待空头的强势。要看到卖压。比如顶部右边出现连续的三根阴线。</p>
+<p>顶部的第二根大阴线虽然也很好，但是毕竟处在窄震荡区间内，震荡区间很容易向上向下的假突破。在这里做空也合理，但是胜率不会太高。</p>
+<p>看到连续的阴线再去做反转胜率会更高，但是同时止损也变大了。</p>
+<p><img alt="174345fb53b98132a3f5f26a03b7920502520d86bd090dfa2be74ee2956cdbd7.jpg" src="../../images/174345fb53b98132a3f5f26a03b7920502520d86bd090dfa2be74ee2956cdbd7.jpg" /></p>
+<p>前面连续三根阳线是急速突破。到了第五根 k 线处，首次高点高于前一根 k 线的高点，因此是一次反弹。出现反弹说明由突破阶段转入了通道阶段。</p>
+<p>这里的通道相对来说也是很窄的，随后进入震荡区间。</p>
+<h2 id="_6">做交易要有依据。要知道自己等待的是什么样的机会。<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>要等待市场达到了某个阻力或者支撑位然后出现了反转信号、出现了另一方强势的信号。</p>
+<p>然后等待某些结构比如说三推楔形。当看到前期强势突破后，要知道肯定会有第二段上涨。后续第二段的上涨也足够的强势，一根收在顶部的大阳线。所以至少要等三推。但是因为是一个窄通道，所以在它的内部不管几次推动都没有用。如果是一个更弱的宽通道可以去找三推的结构，或者 MTR 结构。</p>
+<p>图中 26 号 k 线开始的反转，仍然只是一次小反转结构，但是足够强势。因为跌破了 17 号 k 线的低点。17 号这个低点开始价格创了新高，所以是重要低点。</p>
+<p>再看 36 号 k 线，它的最高点没有碰到均线，也就是说存在缺口，它是一根均线缺口 k 线。</p>
+<p>市场前期接近 30 根 k 线都在均线上方运行，当第一次尝试跌破均线时，大概率会是失败的。会有非常多的多头逢低买入。</p>
+<h2 id="k-36">但是这里空头非常强势。他们把一整根 k 线（36 号）完全的放在了均线的下方。<a class="headerlink" href="#k-36" title="Permanent link">&para;</a></h2>
+<p>在价格又回到前期高点附近之后，比如看到 50 号 k 线，或者 60、61、62 连续的阴线收盘在均线下方时，会有更多的人愿意去做空，愿意去押注大反转的发生。</p>
+<p>因为 36 号 k 线处已经有空头强势的信号了。急速上涨变通道，通道进入窄幅区间，然后再大反转。</p>
+<p>大反转的本质不是说这里有一个双顶或者头肩顶。它的本质是第一次的小反转足够强势。随后恢复原趋势，在前高附近突破又失败了，这种时候大反转的概率就更高一些。小反转到大反转的过程。</p>
+<p>28 号 k 线只是一次反弹，但是足够的强势，而且后一根的跟随也不错。而且左边 24 号 k 线，前面已经下跌了二十多根 k 线了，下跌趋势持续了很久。这时候再出现一根体积最大的大阴线，是抛售高潮的可能性非常高。</p>
+<h2 id="_7">下降趋势会变弱，变成宽通道或者震荡区间。<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>38 号 k 线正好回测了 27 号 k 线的收盘价。39 号 k 线非常好的大阳线收在最高。而且第二段下跌的过程空头跟随很差，很弱的下降趋势。</p>
+<p>因此这里的本质也不是说双底反转，而是看到了多头力量开始变强，空头力量变弱。</p>
+<p>40% 概率可以拿到一个波段。两倍盈亏比。</p>
+<p>蓝色箭头处入场做多很合理。大部分交易者会把止损放到下方红线处。</p>
+<p>为什么要放的这里呢？因为如果做多的话就是押注市场从下降趋势开始变成上涨趋势。下降趋势是高低点不断降低，如果押注它变成上涨趋势的话，就要高低点不断抬高。如果后续再次被跌破，就说明这个前提不再成立了。</p>
+<p>但是观察前面几次反弹，都是略微跌破前期低点后就立刻发生反弹。这里也有可能发生这种情况，以防万一止损可以略微宽一点。</p>
+<p>放大来看。这笔交易的前提是因为左边是一个宽通道，下降趋势非常的弱，每次反弹幅度都很大。限价单多头可以赚钱。在前一个低点处挂限价单做多，逢低加仓或者如何，总之可以剥头皮赚钱。</p>
+<p>个下降趋势，如果限价单多头可以赚钱，说明这个下降趋势很弱。可能很快就会变成震荡区间，甚至反转为上涨趋势。</p>
+<p>另外，就算市场继续往下创新低也不会跌破太多，就像前面几次一样。</p>
+<p>但是如果市场大幅跌破前低，就说明前提不成立，要及时止损。</p>
+<p>所以会有人选择用稍微宽一点的初始止损。</p>
+<p>通常会把止损放在最低点下方 1tick。</p>
+<p>想要设置一个略微宽一点的止损，第一种方法是固定金额止损。把止损放到固定金额的位置处，比如 5ticks、10ticks。预留出一定的空间来观察是否为假突破。</p>
+<p><img alt="28629d3513950e42d8554ca6f2c3eac67ce544823aff4fa25d5c36ab058d1e7a.jpg" src="../../images/28629d3513950e42d8554ca6f2c3eac67ce544823aff4fa25d5c36ab058d1e7a.jpg" /></p>
+<p>或者也可以根据入场价格来定。因为入场的买单是挂在信号 k 线上方一个 tick 处，所以从这里往下，比如说 20ticks。股票类的很多人比如说下跌 10% 就止损。这种没有一个固定的答案，不存在一个最好的选择。</p>
+<p>关键是要预留出一定的空间，防止市场假突破。</p>
+<p>或者也可以坚持小止损，被止损后看到新的信号再次入场。</p>
+<p>两者本质没有太大区别，看个人适合用什么。</p>
+<p><img alt="37658543f72a42c93588d31a1d8eca308a3a9eb854a3ca64ce4809b38ea8e930.jpg" src="../../images/37658543f72a42c93588d31a1d8eca308a3a9eb854a3ca64ce4809b38ea8e930.jpg" /></p>
+<p>或者也可以利用价格行为止损。比如将原来止损距离向下翻一倍，下方红线处。</p>
+<p>或者前面连续四根阴线，将止损放到它的等距目标位下方一点也可以。蓝色线处。</p>
+<p><img alt="3f2eab154df9d9c8fa9e0e7e4080192737c684517bc03c9d9460a5c139aa3960.jpg" src="../../images/3f2eab154df9d9c8fa9e0e7e4080192737c684517bc03c9d9460a5c139aa3960.jpg" /></p>
+<p>前面这里也一样，如果把止损放在下方一点后续就会被打掉。而且由于是宽通道，有些时候会被连续止损。如果将止损距离向下翻一倍就不会被止损。容错率更高一点。</p>
+<p>当跌破前期低点，就要观察。发现价格又收了上去，没有成功突破，后面又出现了反转的阳线。所以这一单做多的前提还是成立的。依然可以持有。</p>
+<p>如果是一根阴线收在最低，收在前期低点下方。后续还有连续的小阴线跟随的话，这种情况下可以提前离场，不一定非要初始止损被打掉。</p>
+<p>大部分情况下初始的保护性止损都不应该被打掉。</p>
+<p>初始止损看上去很大，但是具体会承担多大风险，在开仓时是无法知道的。像这里后续直接上去了，这个保护性止损根本没有用到。</p>
+<p><img alt="12e8871cc2ee630e456ec1109d3d7f82d9a8f3bab181e4c510d9991e1197767c.jpg" src="../../images/12e8871cc2ee630e456ec1109d3d7f82d9a8f3bab181e4c510d9991e1197767c.jpg" /></p>
+<h2 id="_8">把止损移动到入场价，至少不亏钱符合情绪和心理但没有数学依据，没有价格行为的依据<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>打平离场；</p>
+<p>底部双 k 线反转，很多交易者在蓝线处入场做多。入场后连续两根大阳线。这个时候他们就会把止损移动到开仓价或上方 1tick 处，确保行情如果发生意外不至于亏钱。尤其适合日内短线，由于没有太多时间思考，当入场后开始盈利，防止亏损的最好办法就是把止损移动到开仓价，最坏结果打平离场。</p>
+<p>但是没有具体的数学依据和价格行为依据，只是符合情绪和心理。</p>
+<p>尤其对于波段交易者来讲，这个时候并不能说上涨趋势就一定不成立了。当然后续可能会反转向下，但是目前来看可能只是一个深幅回调，或者是一个大涨大跌的震荡区间。</p>
+<p>如果是震荡区间的话，这个位置刚好是下面 1/3。在这里反而更多人会去买入。</p>
+<p><img alt="c42e0a52ab9162a12b8de09f8886c04724ae9bf5b11cb0e3f1c1e82b2e2d2490.jpg" src="../../images/c42e0a52ab9162a12b8de09f8886c04724ae9bf5b11cb0e3f1c1e82b2e2d2490.jpg" /></p>
+<p>而且如果是波段交易的话，入场点反而容易被回测。波段交易者是可以接受入场价格被回测一次的。当他们看到后续的阳线，甚至可能会去加仓。但是当第二次价格再回来的时候，很多人会失望离场。</p>
+<p><img alt="cf2f38ca1850ca04215ae8bbc8d4656945c15d23577ad81cc5b5f41dc1c8a84a.jpg" src="../../images/cf2f38ca1850ca04215ae8bbc8d4656945c15d23577ad81cc5b5f41dc1c8a84a.jpg" /></p>
+<p>如果在前期某个地方入场做多，价格涨了这么久，想要保护利润的话，止损要么放在起涨点下方，要么放在第五根 k 线大阳线的下方。除此之外，没有其它特别合适的止损位置，所以风险很大。这里的风险是指可能会回撤很多利润。因为不是所有时候市场都会走一个完美的反转结构，给你一个做空信号 k 线，让你可以在这个信号 k 线下方多单离场。如果特别害怕这种情况可以采取固定金额止损。</p>
+<p>顶部阴线的最低点在 6094.5，所以空头如果要做空会在这个最低点下方 1tick 去挂突破单卖出。在标普期货里 1tick 是 0.25，所以他们会在 6094.25 挂单。而下一根 k 线如果跌到这里，他们的挂单就会被成交，他们的目标至少要去做一笔剥头皮交易，因为前面的上涨趋势很强，很难去押注直接大反转。以现在的市场波动来算剥头皮的利润至少是 5 个点，也就是说他们的止盈就会挂在 6089.25。</p>
+<p>如果在这么强的趋势里，空头可以赚到 5 个点的剥头皮利润，说明这个上涨趋势没有看上去这么强。所以如果想保护利润也可以把止损移动到空头剥头皮交易者的止盈位上，短期内如果打到了，就先离场观望。</p>
+<p><img alt="794fc4c067ac4498b48e4257d0c254343b48eb25635dd17609db76492fef9f29.jpg" src="../../images/794fc4c067ac4498b48e4257d0c254343b48eb25635dd17609db76492fef9f29.jpg" /></p>
+<p><img alt="107b4130d92a3ec489e39690bd1a805401a8c3bdada26833203583de32181850.jpg" src="../../images/107b4130d92a3ec489e39690bd1a805401a8c3bdada26833203583de32181850.jpg" /></p>
+<p>前面 6085.75 处阳线最高点做多，后一根刚好涨了 10 个点左右，略微多一点刚好都可以成交。而后面下跌这里刚好打到了 5 个点的位置，如果排队靠后可能无法成交。</p>
+<p>另外现在的 5 个点大约 20ticks。但是入场时由于在最低点下方一个 tick 入场，再加上为了确保可以顺利止盈，最好目标位能再往下跌一个 tick。所以一前一后，总共加起来最好有 22ticks 的波动。</p>
+<p><img alt="85704d9f4a7a46facee25c14323163eb049e18436fc501b7f1844a97dcc79b20.jpg" src="../../images/85704d9f4a7a46facee25c14323163eb049e18436fc501b7f1844a97dcc79b20.jpg" /></p>
+<p>假设账户有十万美金，每笔交易亏损不超过 2%，即 2000 美金。</p>
+<p>那么如果在蓝色线处突破入场做多，止损可以放在这个 k 线组合下面 1tick，或者这张图最低点的影线下方一个 tick。这两个位置都可以，依据止损的距离来决定仓位的大小。</p>
+<p>后续市场上涨到了前面起跌点的附近。此时盈利大约 4500 美金。这个时候想要保护利润，因为最新的一根大阳线的体积非常大，可能是抢购高潮。如果背景是震荡区间的话，这里也可能是二段陷阱。</p>
+<p>交易者非常矛盾的一点，即想保护利润，又想让利润奔跑。这种时候应该怎么办？</p>
+<p>1：全部止盈；因为这笔交易在数学上来说已经非常合理了。这里也是刚才讲过的大反转的结构，第一段的反弹非常强劲 紧接着第二段下跌到前期低点附近就跌不下去了，又开始再次上涨。尽管如此，这种大反转成功的概率也就 40%。当前已经超过了 2 倍盈亏比，尽管只有 40% 胜率，长期看下来依然可以盈利。</p>
+<p>2: 止盈一半，剩下的最坏也就打平离场；剩下仓位不管它，至少可以保护一半的利润。剩下仓位也可以看后续走势手动离场。</p>
+<p>假设小明的账户里有 $10万每一笔交易承担的风险不超过2%，即$2000</p>
+<p><img alt="2fcb22542c3964060e1a33f40902ff491f3d3d57e3119515cc8bc34374ef687c.jpg" src="../../images/2fcb22542c3964060e1a33f40902ff491f3d3d57e3119515cc8bc34374ef687c.jpg" /></p>
+<p>3；设置 2000 美金的追踪止损；因为初始风险是不超过本金的 2%，即 2000 美金。所以利润的回撤也不该超过 2%。因为利润回撤的风险也是风险。</p>
+<p>之前讲过上涨趋势重要低点不断抬高。如果出现强势的突破，就把止损移动到最新的重要低点下方。</p>
+<p>这里也是同一个逻辑。当强势突破后，可以将止损移动到 2000 美金跌幅处，这样可以控制回撤的风险。</p>
+<p>假设小明的账户里有 $10 万</p>
+<p><img alt="4a55fd1973ba1dde7d31db6f3ffa850a31ee49df31596af34bcbd8b98b54c875.jpg" src="../../images/4a55fd1973ba1dde7d31db6f3ffa850a31ee49df31596af34bcbd8b98b54c875.jpg" /></p>
+<p>后面如果没有回调继续上涨，那么止损也随着价格继续抬高。最终在顶部止损离场。</p>
+<p><img alt="d886c258863c0f572be0012b9a3cd86a124c900290df643dc3c3330bc2165af5.jpg" src="../../images/d886c258863c0f572be0012b9a3cd86a124c900290df643dc3c3330bc2165af5.jpg" /></p>
+<p>常看方方土视频的应该知道，他是不可能在顶部大阴线离场的。他会在前面大阳线收盘时止盈一部分，通常是一半或者 1/3。</p>
+<p>第一次下跌回调时他是绝对不会止盈的，一般都会预期至少还有一个小的二段上涨。</p>
+<p>类似前面最底部尽管是抛售高潮，但是仍然有小的第二段下跌。这里的第二段下跌没有碰到抛售高潮这根 k 线的收盘价。这里其实可以说明很多问题，在这里市价做空的空头，在没有加仓的情况下，是没法打平离场的。这一部分空头是被套牢的。虽然他们非常希望价格跌回开仓价，可以打平离场。但是行情直接开始上涨。这里由于是第二段反转上涨，所以底部空头必须止损离场。</p>
+<p>另外抛售高潮 k 线的后一根阳线实际上是跳空低开的，这里存在一个跳空缺口，所以这里说明很多人在这根抛售高潮 k 线收盘后选择卖出而不是买入。</p>
+<p>但是后续发现价格没有往下跌多少，就立刻上涨了。说明这是抛售高潮后的竭尽缺口。空头想要强势卖空，但是立刻就被回补，所以这里变成了一个陷阱。</p>
+<p>如果在流动性不好的品种上出现这种缺口，可能没有什么意义。但是如果出现在标普期货这种流动性好的品种上，它的每一个 tick，每一次跳空都是需要关注的细节。</p>
+<p>顶部这里也是一样。上涨这么强势有没有第二段上涨？其实是有的，就在后面长上影线的阴线处。</p>
+<p>很多人可能会疑惑，这种也能叫做第二段上涨吗？但是很多时候确实是这样的。多头非常急切想要回到最高点的收盘价。</p>
+<p>假设很不巧就在最高点 k 线收盘时追涨买入了。后面立刻就是一根大阴线收在最低。这个时候就会想着打平离场。因此顶部蓝线处会有很多追高的多头挂的限价卖单。后续尝试打平离场，但是失败了。又反转向下，而且是阴线收在最低。这个时候市场走了连续四根阴线了，而且其中两根还非常大，收在最低。</p>
+<p>很多多头就会选择放弃。因此这是一根多头放弃 k 线。</p>
+<p>这里前面的上涨虽然很强势，但是却是震荡区间内的第二段陷阱。</p>
+<p>震荡区间内的止损；</p>
+<p>在震荡区间内会经常有向上向下的假突破，而且假突破后的反转往往非常的剧烈，甚至不给你任何反应的时间。</p>
+<p>当前是一个上涨趋势，所有向上突破的尝试都是成功的。这里的突破可以小到只是突破了前一根 k 线的最高点，也可以是突破前期的某个高点。</p>
+<p>后续出现了回调。这里是一个小的下降通道，后续小的通道被突破了，行情继续向上，再后面突破了前期的高点等等…。</p>
+<p>这种背景下，多头会在向上突破某个东西时买入，因为他们押注所有的突破都会成功。这个就叫做突破单市场。</p>
+<p><img alt="fa1ad5429f93b86e79f5ab17b417cb7e101ca4a8eb340bab8362b1071b5ab5fe.jpg" src="../../images/fa1ad5429f93b86e79f5ab17b417cb7e101ca4a8eb340bab8362b1071b5ab5fe.jpg" /></p>
+<p>看到大阴线追空与看到大阳线追多都会亏钱，所以这个时候不要用突破的思维去做，而是用限价单。在顶部挂限价卖单，在底部挂限价买单，押注突破会失败。</p>
+<p>这种做法听起来很容易，但是实际操作却很难，主要有几个原因。</p>
+<p>1；对于很多人来讲，心里是无法适应的。当看到强势的向 / 向下突破，让你去交易反转，还要用宽止损，还要加仓，在心理上会有很大的压力。</p>
+<p>2；不知道如何判定真 / 假突破。具体突破多少幅度才是真突破？回调多少幅度才算是假突破？突破后持续多少根 k 线才算突破成功？这些问题都非常难回答。</p>
+<p>3；即使介入了也很难去设定目标位。很多时候底部做多未必可以反弹到上沿，可能在中间就停止了。震荡区间内经常可以看到这种，跌到中间止跌反弹，涨到中间滞涨回调。所以目标位在中间和两个边缘的概率是完全不一样的。</p>
+<p>通常来说为了提高胜率，防止假突破，都会用宽一点的止损。但是止损一宽，风险就变大了。盈亏比也就跟着变差了。</p>
+<p>假设某只股票 ABC，你押注它不会跌破 $300</p>
+<p>方法 1：在 $300 买入股票，设置止盈止损</p>
+<p><img alt="26fdb74177877f4fcb427309c8a9bc9cdde43787955ed226289bb4f776123a08.jpg" src="../../images/26fdb74177877f4fcb427309c8a9bc9cdde43787955ed226289bb4f776123a08.jpg" /></p>
+<h2 id="_9">期权的对冲策略；<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>白色的虚线是某只股票现在的价格，大约是 302 美金。假设说现在是一个震荡区间，你认为他不会跌破 300 美金。这种时候最简单的方法就是等价格跌到 300 美金处（蓝线位置），直接买入股票。</p>
+<p>第二种方法是卖出行权价 300 美金的 put（看跌期权）。因为是做空看跌期权，这样反而变成了一个保守的做多策略。这里的 300 美金就是拐点，如果在到期的时候这只股票的价格大于 300 美金，不管是正好 300，还是 301、320，你的利润都是一样的，利润被限制住了。也就是说无论涨多少都只能赚这些钱。反过来想他就算不涨你也能白赚这么多钱。利润被限制住了很多时候是一个缺点，但是要知道我们这单的前提是因为它的背景是一个震荡区间，所以本来就应该赚一点就走，本来就不该指望它涨太多。</p>
+<p>这种时候利润被限制住了反而是一个优点，因为你不需要考虑在哪里止盈，只要收盘时在这个区间内赚的钱都是一样的。</p>
+<p>而且哪怕它稍微跌破 300 美金一点点，也是可以赚钱的，只不过比较少而已。<br />
+因为卖出期权了会有一个权利金，它是可以帮助你降低交易成本的。</p>
+<p>而如果做股票打平点是 300 美金，那么低于这个价格就会亏钱。</p>
+<p>假设某只股票 ABC，你押注它不会跌破 $300</p>
+<p>策略 3：Credit put Spread／Debit CallSpread，固定止盈和止损</p>
+<p><img alt="c8efa3da82ddc3f76333587101b01935413bf4b940a731e6beead1f4367f958a.jpg" src="../../images/c8efa3da82ddc3f76333587101b01935413bf4b940a731e6beead1f4367f958a.jpg" /></p>
+<p>两条腿的对冲期权。两个合约形成了对冲效果。</p>
+<p>遇到震荡区间，用期权策略的优点：</p>
+<p>固定利润一一本来利润就有限</p>
+<p>固定亏损 — 一防止意外突破</p>
+<p>. 解放大脑，没有心理压力</p>
+<p>可以随时调整 (加、减腿)</p>
+<p>. 盈亏比已经固定，只需要概率</p>
+<p><img alt="bfe6b8337b5db7f22f11196a55025638cf717434870b85f44fdef4ed544697df.jpg" src="../../images/bfe6b8337b5db7f22f11196a55025638cf717434870b85f44fdef4ed544697df.jpg" /></p>
+<p>难点：到期时间的选择对市场周期变化的敏感度；</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

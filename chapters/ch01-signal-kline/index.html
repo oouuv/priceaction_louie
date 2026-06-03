@@ -1,0 +1,1048 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="价格行为交易技术在线教程">
+      
+      
+        <meta name="author" content="方方土">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../ch02-pullback/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1. 信号k线 - 价格行为</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#k" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="价格行为" class="md-header__button md-logo" aria-label="价格行为" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            价格行为
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. 信号k线
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="价格行为" class="md-nav__button md-logo" aria-label="价格行为" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    价格行为
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各章内容
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    各章内容
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 信号k线
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 信号k线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#k_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线 &amp; 入场（1）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        趋势 k 线；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        震荡 k 线；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背景环境大于信号 k 线。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        补充；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间？品种？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        窄通道 = 强趋势
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线 &amp; 入场（3）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数 k 线
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. 回调&数k线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. 缺口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04-market-cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. 市场周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05-breakthrough/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. 突破
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06-reversal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. 反转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07-profit-target/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 止盈目标位
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08-stop-loss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 止损
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#k_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线 &amp; 入场（1）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        趋势 k 线；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        震荡 k 线；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背景环境大于信号 k 线。
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        补充；
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间？品种？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        窄通道 = 强趋势
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        信号 k 线 &amp; 入场（3）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#k_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数 k 线
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="k">信号 k 线<a class="headerlink" href="#k" title="Permanent link">&para;</a></h1>
+<h2 id="k_1">信号 k 线<a class="headerlink" href="#k_1" title="Permanent link">&para;</a></h2>
+<h2 id="k-1">信号 k 线 &amp; 入场（1）<a class="headerlink" href="#k-1" title="Permanent link">&para;</a></h2>
+<p>一般来讲做反转时需要信号 k 线的帮助，不管是大趋势的反转，还是顺大逆小的小反转。</p>
+<p>顺大逆小；左边有一段上涨趋势，右边一段小回调。顺上涨趋势，逆回调。</p>
+<h2 id="k_2">趋势 k 线；<a class="headerlink" href="#k_2" title="Permanent link">&para;</a></h2>
+<h2 id="k_3">震荡 k 线；<a class="headerlink" href="#k_3" title="Permanent link">&para;</a></h2>
+<p>50% 回调位置很重要，往往会有支撑与阻力（需要看到信号判断）。</p>
+<p>等信号 k 线再入场。</p>
+<p>图中 50% 处，尝试下破失败后收了回来，且在相对比较高的位置收盘（突破失败的信号 k 线，反转可开多）。看到信号 k 线后不要急着入场，等待信号 k 线最高点被突破。</p>
+<p><img alt="4eb8b6f7afe23cbd86431016141fd823fe30294353d55662ad091bfa940fd097.jpg" src="../../images/4eb8b6f7afe23cbd86431016141fd823fe30294353d55662ad091bfa940fd097.jpg" /></p>
+<p>连续两根大阴线收在最低，好像是强势突破了前低。是否可以做空要看后期跟随。后期跟随很差（底部绿色箭头处），没有阴线继续确认突破。大阳线收在相对高点的位置（做多信号 k 线），可以在这根阳线上方挂突破单买入。</p>
+<p><img alt="7cdc908405d93a785f708e86ff53d922da468b460d8395cbb7d07cc78759fd22.jpg" src="../../images/7cdc908405d93a785f708e86ff53d922da468b460d8395cbb7d07cc78759fd22.jpg" /></p>
+<p>环境（所处位置）很重要。 虽然图中的两根阳线都收在高位，也确实是多头反转信号 k 线，但是它们所处的环境是一个非常强的下降趋势（下降窄通道）。这个时候尽管它们是信号 k 线，但是大概率只是下降过程中的一次小的反弹而已。</p>
+<p>这种强趋势的第一次反转 80% 都会失败。</p>
+<p>只做空不做多。</p>
+<p>在强势空头行情下，必须要看到一个非常好的大阳线，或者是连续的阳线才更加稳妥。</p>
+<p>单独一根阳线是肯定不够的，至少看到连续的三根阳线。</p>
+<p>或者收盘在 EMA20 上方。</p>
+<p>反转才可能成功。</p>
+<p>此图，底部出现巨大阳线，吞没了前面的两根阴线。这根阳线上方突破处是一个合理的做多位置。就算后续未能向上反转，行情也不会继续向下大跌，大概率走一个震荡区间。因此，在此处小仓位做多逢低加仓的话，几乎不会有大的亏损。越是强的趋势，想要反转它越需要一个好的反转信号 k 线。</p>
+<p>好的做多信号 K:</p>
+<div class="arithmatex">\[
+\boxed { \begin{array} { c c } { { } } &amp; { { } } \\ { { } } &amp; { { } } \\ { { } } &amp; { { } } \end{array} } \begin{array} { c c } { { \boxed { \begin{array} { c c } { { 1 } } \\ { { } } \\ { { } } \end{array} } } } &amp; { { } } \\ { { \boxed { \begin{array} { c c } { { } } &amp; { { } } \\ { { } } \end{array} } } } &amp; { { } } \end{array}
+\]</div>
+<p>下降趋势中的长下影阴线不是做多信号 K</p>
+<p>一般但可以接受的做多信号 K:</p>
+<p><img alt="ed83678662fe7e6d572c0057c286001bf12fac4abe782374e5b7e77ac65fc14f.jpg" src="../../images/ed83678662fe7e6d572c0057c286001bf12fac4abe782374e5b7e77ac65fc14f.jpg" /></p>
+<p>强趋势下的反转必须要好的信号 k。如果要做一般信号 k，最好在其顶部挂突破单。</p>
+<p>在上涨趋势中</p>
+<p>Always In Long: 只做多不做空</p>
+<p>. 市价买入</p>
+<p>买突破 — buy stop order</p>
+<p>买阳线收盘－赌趋势继续</p>
+<p>买阴线收盘一赌空头反转失败</p>
+<p>反转时才需要信号 k。如果是一个强趋势，只做多不要去做空。</p>
+<p>如图中间的长下影线的阴线。它在下降趋势中代表一次反弹，不能去做多。但是它在强上涨趋势中，则代表空头尝试去卖空，但是力量很弱。这个时候可以买它的收盘做多，赌趋势会继续延续。</p>
+<h2 id="k_4">背景环境大于信号 k 线。<a class="headerlink" href="#k_4" title="Permanent link">&para;</a></h2>
+<p>强多头趋势下，出现了一根大阴线，吞没了前面阳线。可能只是多头止盈所引起的。真正是否有卖出力量要看后期走势。后期没有良好的大阴线进行跟随，因此判断只是趋势的一次回调而已。</p>
+<p>另外，绿色箭头两根阳线虽然并不完美，但是在强多头趋势下也是可以接受的，介入做多后期待趋势可以延续，至少回到前期高点处。</p>
+<p>顺势可以不是很完美，逆势要尽可能的完美。</p>
+<p>前期高点处已经进行了一波比较深度的回调。这种背景下，当多头尝试向上创新高后立刻下跌，且出现了很好的信号 k 线时，可以做空，胜率也很高。</p>
+<p><img alt="f17168cb630f1cc89a7fd33a4a710f1b6a2ba8c3d19e626cc83997d7606968ff.jpg" src="../../images/f17168cb630f1cc89a7fd33a4a710f1b6a2ba8c3d19e626cc83997d7606968ff.jpg" /></p>
+<p>但是如果处在震荡区间内的话，反而会被马上反转。大阳线收在最高被卖下去，大阴线收在最低被买上来。一定要等待突破，或者高抛低吸。</p>
+<p>总结；</p>
+<p>反转需要信号 k 线。</p>
+<p>前面趋势越强，反转信号 k 线的力度也要越强</p>
+<p>如何分析信号 k 的好坏</p>
+<p>背景大于信号 k</p>
+<h2 id="_1">补充；<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>绝大多数交易者，特别是新手更应该用 stop order 开仓</p>
+<p>最高点上方一个 tickBuy Stop Order 开仓</p>
+<p>下降趋势；出现一根大阳线。比起收盘直接买入，在这根大阳线的最高点上方 1 个 tick 挂突破单更好。</p>
+<p>上涨趋势；出现一根大阴线。比起收盘直接卖出，在这根大阴线的最低点下方 1 个 tick 挂突破单更好。</p>
+<p>tick；期货价格跳动的最小单位。</p>
+<p>做反转需要市场同意你的观点。至少超过前面一个 tick。</p>
+<p>类似这里下降趋势后出现一根大阳线。可能这里有支撑。在这个阳线最高点上方挂单，后续没有触发。避免了一次亏损。</p>
+<h2 id="_2">时间？品种？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>价格行为适合任何品种、任何周期。</p>
+<p>图中顶部 / 底部的两根 k 线组合，在更大时间周期上组成了良好的单 k 线反转信号 k 线。</p>
+<p>突破失败在第二根 k 线才能看清楚。</p>
+<p>在上方 / 下方挂突破单。</p>
+<p>向下走了三推楔形。底部三根 k 线组成了一个向下突破失败的反转信号 k 线。顶部有个双顶。结合背景，最高点的十字星也可以入场。稳妥可以等红色箭头大阴线收盘后，在它的下方一个 tick 挂突破单入场。</p>
+<p>看到几根 k 线，可以知道它们在大级别 / 小级别的样子。（这里其实切换下周期看更直接）。</p>
+<p>孕线 &amp; 吞噬线；</p>
+<p>孕线；最高和最低点被前一根 k 线包裹。</p>
+<p>吞噬线；最高和最低点将前一根 k 线包裹。</p>
+<p>本质都是双 k 线反转。</p>
+<p>重点看所在的位置，位置很关键。</p>
+<p>虽然多次出现空头吞噬线，但是目前多头趋势，上涨及其强劲，第一个红色箭头处，明显处于一个窄幅震荡空间当中，因此吞噬线代表不了什么。</p>
+<p>一根超大阳线收在最高，对之前的形态进行的强势突破。（强势突破后 60% 概率走出等距行情），后续刚好达到。</p>
+<p>达到目标位后，出现吞噬线尝试向下反转，在这种强趋势环境下，第一次的尝试反转大概率是失败的。因此第一个入场点尽量不要去做，它更可能是多头达到目标位止盈所引起的回调。</p>
+<p>后续看到大阴线入场，当区间，或当双顶都可。</p>
+<h2 id="_3">窄通道 = 强趋势<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>尽管有几次突破了通道上边，但是窄通道的第一次尝试反转 80% 概率会失败，因此先不要介入。尽管连续两根阳线。等待回测后有更好的信号 k 线。</p>
+<p>更加强劲的下降趋势，反转也更加艰难。底部可以看作头肩底。</p>
+<p>可能在 50 号 k 线处通道上边被突破了。但是第一次突破成功概率很低，所以先不要入场。</p>
+<p>强趋势下需要好的信号 k 线；54</p>
+<p>或者等形态走完入场；70</p>
+<p>跌下来后，28 是一根很大的大阳线，且几乎收在最高。但是相较于前面的强下降趋势来说还是不够的。因此在此处更多人选择卖出，价格继续向下。</p>
+<p>如果此处买入，最好用小仓位，因为需要大止损。后续如果在 29 收盘补仓，市场在 31 号 k 线给了一次 50% 的机会，可以成本价出局。</p>
+<p>虽然这根完美阳线后续继续下跌，但是这里作为入场点是非常合理的。这种合理的入场点，后续市场大概率会给机会，让你加仓打平 / 小赚离场的。</p>
+<p>前期强劲的上涨窄通道。10 号 k 线处渐渐开始走弱，但总的来说还是一个上涨窄通道，第一次被反转的概率还是不大。看到 22 就去做空不太明智。但是有时候一些小概率的时候，会发生所谓的 V 形反转的结构。（无结构，直接反转。）</p>
+<p>这时候看到 25，26 这种连续阴线收在 EMA20 下方，不要期待过多反弹，可以追空，</p>
+<h2 id="k-3">信号 k 线 &amp; 入场（3）<a class="headerlink" href="#k-3" title="Permanent link">&para;</a></h2>
+<p>反转需要好的背景 + 好的信号 k 线。</p>
+<p>如果背景和信号 k 线都不好如何交易？</p>
+<p><img alt="d582711f5afdef3ae8db1b92b853484deac5be79a27e0053c4fca12bdd44a9a6.jpg" src="../../images/d582711f5afdef3ae8db1b92b853484deac5be79a27e0053c4fca12bdd44a9a6.jpg" /></p>
+<p>左边非常强的上涨趋势。市场具有惯性，80% 反转都会失败。因此前期虽然几次尝试反转，但都延续了多头趋势。因此做反转需要看到连续的阴线收在低处。顶部的第一波下跌就很不好，跟随很差，跌跌涨涨，且很多阴线有较长下影线。因此判断在其下方更多人选择买入而非卖出。很多多头会逢低买，赌这段上涨趋势的二段上涨，至少到前高位置。</p>
+<p>像这种跟随很差的下跌走势，更大概率只是震荡区间中的一段，而不是一个大的下降趋势中的一段。但是当再次上涨至前高处时，情况发生了改变。收盘未能收在前高上方，且在前高处出现了体积巨大且收在最低的信号 k 线。因此在它下方挂突破单做空。盈亏比很好，双顶形态如果能够顺利跌破颈线，后期可以期待走出等距行情。</p>
+<p><img alt="e5ee650db6a639811772ca0739696948d6ce527b5fad2a3e76a97abb59d002e8.jpg" src="../../images/e5ee650db6a639811772ca0739696948d6ce527b5fad2a3e76a97abb59d002e8.jpg" /></p>
+<p>后续跌破颈线后出现多头吞噬线，但前面连续阴线，大概率只是反弹，非反转。（回踩颈线）。</p>
+<p><img alt="33b14bc091f013f3fbb9454fec2e7e2ebd7b070d8e97a419999f70dc752966a5.jpg" src="../../images/33b14bc091f013f3fbb9454fec2e7e2ebd7b070d8e97a419999f70dc752966a5.jpg" /></p>
+<p>信号 k 线；实体很小影线很长，几乎是一个十字星，且未能收在低位。</p>
+<p>糟糕背景 + 糟糕信号 k 线 = 胜率低。</p>
+<p><img alt="6a7b5519fb828a67ddc1b3a0d9a87cfd0d28696e693b5dac2a0773e4babcb7b3.jpg" src="../../images/6a7b5519fb828a67ddc1b3a0d9a87cfd0d28696e693b5dac2a0773e4babcb7b3.jpg" /></p>
+<p><img alt="24b479f3bed321a6a7e6194766ba8eaadde6dcb5350800e7eec5f5c1a429fc8b.jpg" src="../../images/24b479f3bed321a6a7e6194766ba8eaadde6dcb5350800e7eec5f5c1a429fc8b.jpg" /></p>
+<p>顶部这根 k 线可能会被当做倒 T 形线。虽然是一个做空信号，但是它的实体部分很小，从信号 k 线角度来讲，是一个很差的信号 k 线。且当前处于强上涨趋势中，做空理由很不理想。</p>
+<p>因此在它的下方更多人选择买入而非卖出。特别是这根 k 线属于跳空 k 线，在它的下方产生了价格缺口。很多人会在缺口下边（前一根阳线极值处）挂单买入。</p>
+<p><img alt="e75506cc6b6cd85297e0a3340abfd13dc718a2e1141664ad3388f3ce5290529b.jpg" src="../../images/e75506cc6b6cd85297e0a3340abfd13dc718a2e1141664ad3388f3ce5290529b.jpg" /></p>
+<p>和前面一样因为涨了很多，尽管胜率会很高，但是盈亏比会很差。</p>
+<p>解决方法；由于是上涨趋势。高点和低点都不断在抬高， 旦低点被跌破，那么这个上涨趋势可能不再成立。可能变成一个震荡区间，甚至被完全反转。止损如图。</p>
+<p><img alt="cd4494ec6931d4ffc4b1be12cac55a4939bca6d320b404dd34d7de296a702e1e.jpg" src="../../images/cd4494ec6931d4ffc4b1be12cac55a4939bca6d320b404dd34d7de296a702e1e.jpg" /></p>
+<p>当看到最新一根阴线时，情况发生了改变。前面好像走完了一波三推。且这根 k 线体积巨大，同时吞噬了前面两根 k 线，且收在几乎最低，是一个良好的信号 k 线。</p>
+<p>背景方面；好像走了一个三推楔形反转，但是左边趋势很强，显得信号 k 线不是特别完美。</p>
+<p>此时入场，即使后续继续下跌回调，无法确定能跌到什么位置。</p>
+<p><img alt="049dbd418718183932fc362abbc18bb022223b8fba65f9f522a2ef86e2c5d97a.jpg" src="../../images/049dbd418718183932fc362abbc18bb022223b8fba65f9f522a2ef86e2c5d97a.jpg" /></p>
+<p>此时参考这段行情前面的走势；好像处在大跌下来后，二段行情陷阱处，且处在前方压力位区间。压力位出现这种大阴线，多单持仓先清仓。</p>
+<p><img alt="9c9325bda3562656484d06b8c0f228871e6a41a504cddbc4b54d8f55e4b89fbf.jpg" src="../../images/9c9325bda3562656484d06b8c0f228871e6a41a504cddbc4b54d8f55e4b89fbf.jpg" /></p>
+<h2 id="k_5">数 k 线<a class="headerlink" href="#k_5" title="Permanent link">&para;</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "navigation.indexes", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
